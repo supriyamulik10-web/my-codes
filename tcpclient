@@ -1,0 +1,45 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class TCPClient {
+    public static void main(String args[]) throws Exception {
+        Socket s = new Socket("localhost", 5000);
+
+        BufferedReader in = new BufferedReader(
+            new InputStreamReader(s.getInputStream())
+        );
+
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+
+        // Receiving thread
+        new Thread(() -> {
+            try {
+                String msg;
+                while ((msg = in.readLine()) != null)
+                    System.out.println("\nReceived: " + msg);
+            } catch (Exception e) {
+                System.out.println("Disconnected!");
+            }
+        }).start();
+
+        // Sending messages
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            String msg = sc.nextLine();
+
+            if (msg.equalsIgnoreCase("exit"))
+                break;
+
+            out.println(msg);
+        }
+
+        s.close();
+    }
+}
+
+
+// Command to compile and run (run one or more clients after TCPServer is started):
+// javac TCPClient.java
+// java TCPClient

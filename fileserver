@@ -1,0 +1,35 @@
+import java.net.*;
+import java.io.*;
+
+class FileServer {
+    public static void main(String args[]) throws Exception {
+
+        ServerSocket ss = new ServerSocket(8081);
+
+        System.out.println("Waiting for file...");
+
+        Socket s = ss.accept();
+
+        FileOutputStream fout = new FileOutputStream("received_file.txt");
+
+        InputStream in = s.getInputStream();
+
+        byte b[] = new byte[1024];
+        int n;
+
+        while ((n = in.read(b)) != -1) {
+            fout.write(b, 0, n);
+        }
+
+        System.out.println("File received successfully!");
+
+        fout.close();
+        s.close();
+        ss.close();
+    }
+}
+
+
+// Command to compile and run (run FileServer first in TCP1 folder):
+// javac FileServer.java
+// java FileServer

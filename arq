@@ -1,0 +1,48 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n, seq = 0, lost;
+
+    cout << "Enter number of frames: ";
+    cin >> n;
+
+    cout << "Enter frame number whose ACK is lost (0 for none): ";
+    cin >> lost;
+
+    for (int i = 1; i <= n; i++)
+    {
+        cout << "\nSender: Sending Frame " << i;
+        cout << " with Sequence Number " << seq;
+
+        cout << "\nReceiver: Frame " << i << " received.";
+
+        if (i == lost)
+        {
+            cout << "\nReceiver: Sending ACK " << 1 - seq;
+            cout << "\nSender: ACK lost!";
+            cout << "\nSender: Timeout! Retransmitting Frame " << i;
+
+            cout << "\nReceiver: Duplicate frame received.";
+            cout << "\nReceiver: Sending ACK " << 1 - seq;
+        }
+        else
+        {
+            cout << "\nReceiver: Sending ACK " << 1 - seq;
+        }
+
+        cout << "\nSender: ACK received.";
+
+        seq = 1 - seq;
+    }
+
+    cout << "\n\nAll frames transmitted successfully.";
+
+    return 0;
+}
+
+
+// Command to compile and run:
+// g++ 5_OneBitARQ.cpp -o 5_OneBitARQ.exe
+// .\5_OneBitARQ.exe

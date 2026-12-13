@@ -1,0 +1,105 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n;
+    int bits[20];
+    cout << "Enter no. of bits: ";
+    cin >> n;
+
+    cout << "\nEnter bits: ";
+    for (int i = 0; i < n; i++)
+    {
+        cin >> bits[i];
+    }
+
+    // 1) Unipolar NRZ
+    cout << "\nUnipolar NRZ: ";
+    for (int i = 0; i < n; i++)
+    {
+        if (bits[i] == 0)
+        {
+            cout << " 0 ";
+        }
+        else
+        {
+            cout << "+1";
+        }
+
+        // 2)Polar NRZ
+        cout << "Polar NRZ: ";
+        for (int i = 0; i < n; i++)
+        {
+            if (bits[i] == 0)
+            {
+                cout << "-1";
+            }
+            else
+            {
+                cout << "+1";
+            }
+        }
+
+        // 3)Polar NRZI
+        int level = -1;
+        for (int i = 0; i < n; i++)
+        {
+            if (bits[i] == 1)
+            {
+                level = -level;
+            }
+            cout << level;
+        }
+
+        // 4)Bipolar Encoding(AMI)
+        cout << "\nBipolar Encoding: ";
+        int last = -1;
+        for (int i = 0; i < n; i++)
+        {
+            if (bits[i] == 0)
+            {
+                cout << "0";
+            }
+            else
+            {
+                last = -last;
+                cout << last;
+            }
+        }
+
+        // 5)Manchester Encoding
+        cout << "\nManchester Encoding: ";
+        for (int i = 0; i < n; i++)
+        {
+            if (bits[i] == 0)
+            {
+                cout << "-1 +1";
+            }
+            else
+            {
+                cout << "+1 -1";
+            }
+        }
+
+        // 6)Differential Manchester
+        cout << "Differential Manchester: ";
+        level = -1;
+        for (int i = 0; i < n; i++)
+        {
+            if (bits[i] == 0)
+            {
+                level = -level;
+            }
+            cout << level;
+            level = -level;
+            cout << level;
+        }
+        return 0;
+    }
+}
+
+
+// Command to compile and run:
+// g++ 1_LineEncoding.cpp -o 1_LineEncoding.exe
+// .\1_LineEncoding.exe

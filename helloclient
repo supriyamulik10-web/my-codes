@@ -1,0 +1,25 @@
+import java.io.PrintStream;
+import java.net.*;
+import java.util.*;
+
+class Client {
+    public static void main(String args[]) throws Exception {
+
+        Socket s = new Socket("localhost", 8080);
+
+        PrintStream ps = new PrintStream(s.getOutputStream());
+
+        ps.println("Hello Server!");
+
+        Scanner sc = new Scanner(s.getInputStream());
+
+        System.out.println("Server: " + sc.nextLine());
+
+        s.close();
+    }
+}
+
+
+// Command to compile and run (run after HelloServer is started in TCP1 folder; class inside is Client):
+// javac HelloClient.java
+// java Client

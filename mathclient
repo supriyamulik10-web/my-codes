@@ -1,0 +1,56 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class ArithmaticClient {
+    public static void main(String args[]) throws Exception {
+
+        Socket s = new Socket("localhost", 8080);
+
+        Scanner sc = new Scanner(System.in);
+
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
+        DataInputStream in = new DataInputStream(s.getInputStream());
+
+        System.out.println("1. Arithmetic");
+        System.out.println("2. Trigonometry");
+        System.out.print("Enter choice: ");
+        int type = sc.nextInt();
+
+        System.out.println("1. Addition / Sine");
+        System.out.println("2. Subtraction / Cosine");
+        System.out.println("3. Multiplication / Tangent");
+        
+        if (type == 1)
+            System.out.println("4. Division");
+
+        System.out.print("Enter operation: ");
+        int op = sc.nextInt();
+
+        double a, b = 0;
+
+        if (type == 1) {
+            System.out.print("Enter two numbers: ");
+            a = sc.nextDouble();
+            b = sc.nextDouble();
+        }
+        else {
+            System.out.print("Enter angle in degrees: ");
+            a = sc.nextDouble();
+        }
+
+        out.writeInt(type);
+        out.writeInt(op);
+        out.writeDouble(a);
+        out.writeDouble(b);
+
+        System.out.println(in.readUTF());
+
+        s.close();
+    }
+}
+
+
+// Command to compile and run (run after ArithmaticServer is started in TCP2 folder):
+// javac ArithmaticClient.java
+// java ArithmaticClient

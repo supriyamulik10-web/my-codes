@@ -1,0 +1,48 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class TCPServer {
+    static ArrayList<PrintWriter> clients = new ArrayList<>();
+
+    public static void main(String args[]) throws Exception {
+        ServerSocket ss = new ServerSocket(5000);
+        System.out.println("Server started...");
+
+        while (true) {
+            Socket s = ss.accept();
+            System.out.println("Client connected!");
+
+            PrintWriter out = new PrintWriter(s.getOutputStream(), true);
+            clients.add(out);
+
+            new Thread(() -> {
+                try {
+                    BufferedReader in = new BufferedReader(
+                        new InputStreamReader(s.getInputStream())
+                    );
+
+                    String msg;
+
+                    while ((msg = in.readLine()) != null) {
+                        System.out.println("Client: " + msg);
+
+                        for (PrintWriter c : clients)
+                            c.println(msg);
+                    }
+
+                    clients.remove(out);
+                    s.close();
+
+                } catch (Exception e) {
+                    clients.remove(out);
+                }
+            }).start();
+        }
+    }
+}
+
+
+// Command to compile and run (run TCPServer first):
+// javac TCPServer.java
+// java TCPServer

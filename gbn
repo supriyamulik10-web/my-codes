@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int n, window, lost;
+    cout << "Enter total frames: ";
+    cin >> n;
+
+    cout << "Enter window size: ";
+    cin >> window;
+
+    cout << "Enter lost frame (0 for none): ";
+    cin >> lost;
+
+    int i = 1;
+
+    while (i <= n)
+    {
+        cout << "\nSending frames: ";
+
+        for (int j = i; j < i + window && j <= n; j++)
+        {
+            cout << j << " ";
+        }
+
+        if (lost >= i && lost < i + window && lost <= n)
+        {
+            cout << "\nFrame " << lost << " lost!";
+            cout << "\nReceiver discards subsequent frames.";
+            cout << "\nTimeout! Retransmitting: ";
+
+            for (int j = lost; j < i + window && j <= n; j++)
+            {
+                cout << j << " ";
+            }
+        }
+        else
+        {
+            cout << "\nFrames received successfully.";
+            cout << "\nCumulative ACK sent.";
+        }
+
+        i += window;
+    }
+
+    cout << "\n\nAll frames transmitted successfully.";
+
+    return 0;
+}
+
+
+// Command to compile and run:
+// g++ 6_GoBackN.cpp -o 6_GoBackN.exe
+// .\6_GoBackN.exe

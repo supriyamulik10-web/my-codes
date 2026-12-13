@@ -1,0 +1,46 @@
+#include<iostream>
+using namespace std;
+int main()
+{
+    int n, window, lost;
+    
+    cout<<"Enter total number of frames: ";
+    cin>>n;
+    cout<<"Enter the window size: ";
+    cin>>window;
+    cout << "Enter frame number to simulate loss (0 for none): ";
+    cin >> lost;
+
+    int i=1;
+    while(i<=n)
+    {
+        int end = min(i+window-1, n);
+        cout<<"Sending Frames:";
+        for(int j=i; j<=end; j++)
+        {
+            cout<<j<<" ";
+        }
+        for(int j=i; j<=end; j++)
+        {
+            if(j == lost)
+            {
+                cout<<"Frame"<<j<<"is lost";
+                cout<<"Sender: Timeout for frame"<<j;
+                cout<<"Sender: Retransmitting frame"<<j;
+                cout<<"Reciever: Frame"<< j <<"recieved";
+            }
+            else{
+                cout<<"Reciever: Frame" << j<<"recieved";
+            }
+            cout<<"Sending ACK from frame"<<j;
+        }
+        cout << "\n\nAll frames in this window acknowledged.";
+        i = end+1;
+    }
+    cout << "\n\nAll frames transmitted successfully.";
+}
+
+
+// Command to compile and run:
+// g++ 7_SelectiveRepeat.cpp -o 7_SelectiveRepeat.exe
+// .\7_SelectiveRepeat.exe

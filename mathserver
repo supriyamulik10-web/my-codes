@@ -1,0 +1,70 @@
+import java.net.*;
+import java.io.*;
+
+class ArithmaticServer {
+    public static void main(String args[]) throws Exception {
+
+        ServerSocket ss = new ServerSocket(8080);
+
+        System.out.println("Waiting for client...");
+
+        Socket s = ss.accept();
+
+        DataInputStream in = new DataInputStream(s.getInputStream());
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
+
+        int type = in.readInt();
+        int op = in.readInt();
+
+        double a = in.readDouble();
+        double b = in.readDouble();
+
+        double result = 0;
+
+        if (type == 1) {
+            switch (op) {
+                case 1: result = a + b; break;
+                case 2: result = a - b; break;
+                case 3: result = a * b; break;
+                case 4:
+                    if (b == 0) {
+                        out.writeUTF("Invalid division!");
+                        s.close();
+                        ss.close();
+                        return;
+                    }
+                    result = a / b;
+                    break;
+            }
+        }
+        else if (type == 2) {
+            double angle = Math.toRadians(a);
+
+            switch (op) {
+                case 1: result = Math.sin(angle); break;
+                case 2: result = Math.cos(angle); break;
+                case 3:
+                    if (Math.abs(a) == 90) {
+                        out.writeUTF("Invalid angle!");
+                        s.close();
+                        ss.close();
+                        return;
+                    }
+                    result = Math.tan(angle);
+                    break;
+            }
+        }
+
+        out.writeUTF("Result: " + result);
+
+        System.out.println("Calculation completed!");
+
+        s.close();
+        ss.close();
+    }
+}
+
+
+// Command to compile and run (run ArithmaticServer first in TCP2 folder):
+// javac ArithmaticServer.java
+// java ArithmaticServer

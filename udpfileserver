@@ -1,0 +1,53 @@
+import java.net.*;
+import java.io.*;
+
+class UDPServer {
+    public static void main(String args[]) throws Exception {
+
+        DatagramSocket ds = new DatagramSocket(8083);
+
+        System.out.println("Waiting for file...");
+
+        byte nameData[] = new byte[1024];
+
+        DatagramPacket namePacket =
+            new DatagramPacket(nameData, nameData.length);
+
+        ds.receive(namePacket);
+
+        String name = new String(
+            namePacket.getData(), 0, namePacket.getLength()
+        );
+
+        FileOutputStream fout =
+            new FileOutputStream("received_" + name);
+
+        byte b[] = new byte[1024];
+
+        while (true) {
+            DatagramPacket dp =
+                new DatagramPacket(b, b.length);
+
+            ds.receive(dp);
+
+            String end = new String(
+                dp.getData(), 0, dp.getLength()
+            );
+
+            if (end.equals("END"))
+                break;
+
+            fout.write(dp.getData(), 0, dp.getLength());
+        }
+
+        fout.close();
+        ds.close();
+
+        System.out.println("File received successfully!");
+    }
+}
+
+
+// Command to compile and run (run UDPServer first in UDP\AnyFile folder):
+// javac UDPServer.java
+// java UDPServer

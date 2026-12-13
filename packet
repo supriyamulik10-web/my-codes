@@ -1,0 +1,48 @@
+from scapy.all import *
+
+packets = rdpcap("capture.pcap")
+
+for packet in packets:
+
+    print("\n----------------------------")
+    print("PACKET DETAILS")
+    print("----------------------------")
+
+    # Ethernet Layer
+    if Ether in packet:
+        eth = packet[Ether]
+        print("\nETHERNET HEADER")
+        print("Source MAC:", eth.src)
+        print("Destination MAC:", eth.dst)
+        print("Type:", hex(eth.type))
+
+    # IP Layer
+    if IP in packet:
+        ip = packet[IP]
+        print("\nIP HEADER")
+        print("Source IP:", ip.src)
+        print("Destination IP:", ip.dst)
+        print("Protocol:", ip.proto)
+        print("TTL:", ip.ttl)
+
+    # TCP Layer
+    if TCP in packet:
+        tcp = packet[TCP]
+        print("\nTCP HEADER")
+        print("Source Port:", tcp.sport)
+        print("Destination Port:", tcp.dport)
+        print("Sequence Number:", tcp.seq)
+        print("Acknowledgment Number:", tcp.ack)
+        print("Flags:", tcp.flags)
+
+    # UDP Layer
+    if UDP in packet:
+        udp = packet[UDP]
+        print("\nUDP HEADER")
+        print("Source Port:", udp.sport)
+        print("Destination Port:", udp.dport)
+        print("Length:", udp.len)
+
+
+# Command to run (requires scapy and capture.pcap in the same directory):
+# python PacketAnalysis.py

@@ -1,0 +1,42 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class AudioClient {
+    public static void main(String args[]) throws Exception {
+
+        Socket s = new Socket("localhost", 8082);
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter file path: ");
+        String name = sc.nextLine();
+
+        File file = new File(name);
+
+        FileInputStream fin = new FileInputStream(file);
+
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
+
+        out.writeUTF(file.getName());
+
+        byte b[] = new byte[4096];
+        int n;
+
+        while ((n = fin.read(b)) != -1) {
+            out.write(b, 0, n);
+        }
+
+        s.shutdownOutput();
+
+        System.out.println("File sent successfully!");
+
+        fin.close();
+        s.close();
+    }
+}
+
+
+// Command to compile and run (run after AudioServer is started in TCP3 folder):
+// javac AudioClient.java
+// java AudioClient

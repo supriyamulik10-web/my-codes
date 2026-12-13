@@ -1,0 +1,44 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class UDPClient {
+    public static void main(String args[]) throws Exception {
+        DatagramSocket ds = new DatagramSocket();
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter text file name: ");
+        String name = sc.nextLine();
+
+        FileInputStream fin = new FileInputStream(name);
+
+        InetAddress ip = InetAddress.getByName("localhost");
+
+        byte b[] = new byte[1024];
+        int n;
+
+        while ((n = fin.read(b)) != -1) {
+            DatagramPacket dp =
+                new DatagramPacket(b, n, ip, 8083);
+            ds.send(dp);
+        }
+
+        byte end[] = "END".getBytes();
+
+        DatagramPacket ep =
+            new DatagramPacket(end, end.length, ip, 8083);
+
+        ds.send(ep);
+
+        System.out.println("Text file sent!");
+
+        fin.close();
+        ds.close();
+    }
+}
+
+
+// Command to compile and run (run after UDPServer is started in UDP\TextFile folder):
+// javac UDPClient.java
+// java UDPClient

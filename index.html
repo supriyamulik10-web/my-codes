@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CN lab codes</title>
+<style>
+:root{color-scheme:light;--bg:#eef3f4;--card:#fff;--ink:#14282f;--dim:#55696f;--line:#c9d8db;--acc:#006d77}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2027;--card:#172c34;--ink:#e4f0f1;--dim:#9db5ba;--line:#2c4650;--acc:#5fd0c5}}
+body{margin:0 auto;max-width:900px;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+h1{margin:0 0 4px}p{color:var(--dim)}
+input{width:100%;box-sizing:border-box;padding:10px;font:inherit;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:6px}
+article{border-bottom:1px solid var(--line);padding:12px 0}
+h2{font-size:17px;margin:0}small{color:var(--dim);font-weight:400}
+code,pre{font-family:Consolas,monospace;font-size:13px}
+code{display:block;overflow-x:auto;white-space:nowrap;margin:6px 0;color:var(--acc)}
+pre{overflow:auto;max-height:420px;background:var(--card);padding:12px;border-radius:6px}
+button{font:inherit;font-size:14px;margin-right:6px;padding:4px 12px;background:var(--card);color:var(--acc);border:1px solid var(--acc);border-radius:6px;cursor:pointer}
+</style></head><body>
+<h1>CN lab codes</h1><p>Run a command in Windows CMD, then paste with Ctrl+V.</p>
+<input id="q" placeholder="Search, for example crc or server" aria-label="Search codes"><div id="out"></div>
+<script>
+const C=[["line", "1_LineEncoding.cpp", "Line encoding"], ["hamming", "3_HammingCode.cpp", "Hamming code"], ["crc", "4_CRC.cpp", "CRC"], ["arq", "5_OneBitARQ.cpp", "One-bit ARQ"], ["gbn", "6_GoBackN.cpp", "Go-Back-N"], ["sr", "7_SelectiveRepeat.cpp", "Selective Repeat"], ["dns", "DNSLookup.java", "DNS lookup"], ["packet", "PacketAnalysis.py", "Packet analysis"], ["tcpserver", "TCPServer.java", "TCP chat server"], ["tcpclient", "TCPClient.java", "TCP chat client"], ["udpserver", "UDPServer.java", "UDP chat server"], ["udpclient", "UDPClient.java", "UDP chat client"], ["helloserver", "HelloServer.java", "TCP hello server"], ["helloclient", "HelloClient.java", "TCP hello client"], ["fileserver", "FileServer.java", "File transfer server"], ["fileclient", "FileClient.java", "File transfer client"], ["mathserver", "ArithmaticServer.java", "Arithmetic server"], ["mathclient", "ArithmaticClient.java", "Arithmetic client"], ["audioserver", "AudioServer.java", "Audio transfer server"], ["audioclient", "AudioClient.java", "Audio transfer client"], ["udptextserver", "UDPServer.java", "UDP text file server"], ["udptextclient", "UDPClient.java", "UDP text file client"], ["udpfileserver", "UDPServer.java", "UDP any file server"], ["udpfileclient", "UDPClient.java", "UDP any file client"]];
+const base=location.href.split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/?$/,'/');
+const out=document.getElementById('out');
+function el(t,x){const e=document.createElement(t);if(x)e.textContent=x;return e}
+async function copy(text,b){const o=b.textContent;try{await navigator.clipboard.writeText(await text());b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent=o,1200)}
+async function get(s){const r=await fetch(base+s);if(!r.ok)throw 0;return r.text()}
+for(const [s,f,t] of C){
+const a=el('article'),h=el('h2',t+' '),cmd='curl.exe -sL '+base+s+' | clip';
+h.append(el('small',f));
+const c=el('button','Copy code'),m=el('button','Copy command'),v=el('button','View'),p=el('pre');p.hidden=true;
+c.onclick=()=>copy(()=>get(s),c);
+m.onclick=()=>copy(async()=>cmd,m);
+v.onclick=async()=>{if(p.hidden){try{p.textContent=await get(s)}catch(e){p.textContent='Could not load this file. Check that it was uploaded.'}}p.hidden=!p.hidden;v.textContent=p.hidden?'View':'Hide'};
+a.append(h,el('code',cmd),c,m,v,p);a.dataset.k=(s+' '+f+' '+t).toLowerCase();out.append(a)}
+q.oninput=()=>{for(const a of out.children)a.hidden=!a.dataset.k.includes(q.value.toLowerCase().trim())};
+</script></body></html>
